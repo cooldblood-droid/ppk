@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://precoporkilo.com/sitemap.xml

@@ -1,0 +1,160 @@
+(() => {
+  "use strict"
+  const $ = (selector, root = document) => root.querySelector(selector)
+  const all = (selector, root = document) => [...root.querySelectorAll(selector)]
+  const menuButton = $(".menu-btn")
+  const menu = $("#menu")
+  function toggleMenu(open) {
+    menuButton.setAttribute("aria-expanded", String(open))
+    menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu")
+    menu.classList.toggle("open", open)
+  }
+  menuButton.addEventListener("click", () => toggleMenu(!menu.classList.contains("open")))
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".menu-btn")) toggleMenu(false)
+  })
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("open")) {
+      toggleMenu(false)
+      menuButton.focus()
+    }
+  })
+  document.addEventListener("focusin", e => {
+    if (!e.target.closest(".top")) toggleMenu(false)
+  })
+  matchMedia("(min-width:1001px)").addEventListener("change", () => toggleMenu(false))
+
+  // Uma só janela aberta de cada vez. Ao fechar, devolva o foco à origem.
+  let trigger
+  function openDialog(id, origin) {
+    const old = $("dialog[open]")
+    if (old) old.close()
+    else trigger = origin.closest("#menu.open") ? menuButton : origin
+    const dialog = $(id)
+    dialog.showModal()
+    dialog.scrollTop = 0
+  }
+  all("dialog").forEach(dialog => {
+    dialog.addEventListener("close", () => {
+      if (!$("dialog[open]") && trigger) trigger.focus({ preventScroll: true })
+    })
+    dialog.addEventListener("click", e => {
+      if (e.target === dialog || e.target.closest("[data-close]")) dialog.close()
+    })
+  })
+
+  const status = $("#copy-status")
+  const copyButton = $("[data-copy]")
+  all("[data-test]").forEach(el => el.addEventListener("click", () => {
+    status.textContent = "Você pode revisar a mensagem antes de enviar."
+    $("span", copyButton).textContent = "Copiar"
+    openDialog("#access", el)
+  }))
+  copyButton.addEventListener("click", async () => {
+    const email = $("#email")
+    let copied = false
+    try {
+      await navigator.clipboard.writeText(email.textContent)
+      copied = true
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(email)
+      const sel = window.getSelection()
+      sel.removeAllRanges()
+      sel.addRange(range)
+      try { copied = document.execCommand("copy") } catch {}
+      if (copied) sel.removeAllRanges()
+    }
+    $("span", copyButton).textContent = copied ? "Copiado" : "Copiar"
+    status.textContent = copied ? "Endereço copiado. Cole no seu app de e-mail." : "O endereço está selecionado. Use a opção Copiar no seu dispositivo."
+  })
+
+  // As seções interativas e a galeria usam as mesmas 7 capturas reais da versão 0.19.0.
+  const shots = [
+    ["Comparar embalagens", "Compare duas embalagens de pesos, volumes ou quantidades diferentes e veja na hora qual compensa e quanto você economiza.", "Comparação entre pacotes de café de 250 g e 500 g no PPK mostrando economia na Opção B"],
+    ["Promoções e atacado", "Simule Leve X pague Y, 2ª unidade com desconto, combos X por R$, preço de atacado e embalagem com volume extra.", "Comparador do PPK com promoção Leve 3, pague 2 ativada na Opção A"],
+    ["Modo supermercado", "Defina um orçamento em reais antes de começar. O PPK soma só o que entra no carrinho e avisa aos 80%, 90% e 100% do limite.", "Lista de compras no Modo supermercado com orçamento de R$ 180,00 e barra de progresso", true],
+    ["Importar do WhatsApp ou IA", "Compartilhe a lista recebida no WhatsApp, no bloco de notas ou gerada por uma IA. O PPK separa os itens para você conferir.", "Tela de importação de lista com itens separados para revisão antes de adicionar"],
+    ["Calculadora e tendência", "Descubra quanto sai 1 kg, 500 g, 1 litro ou a unidade e veja se o preço subiu ou caiu em relação à última compra.", "Calculadora de preço por quilo mostrando Arroz Tipo 1 a R$ 5,58/kg e queda de preço"],
+    ["Histórico e economia", "Acompanhe os preços pagos em cada mercado e veja a economia estimada nas compras confirmadas do mês, do ano e desde o início.", "Painel de economia estimada e histórico de compras salvas no PPK", true],
+    ["Tela inicial Feira", "Acesso rápido à comparação, ao leitor de código de barras, ao resumo da sua lista e aos últimos preços registrados.", "Nova tela inicial do PPK 0.19 Feira com resumo da lista e últimos preços"]
+  ]
+  const sources = all("#captures img").map(img => img.dataset.src)
+  const photo = $("#step-photo")
+  const stage = $(".walk-stage")
+  const steps = all(".step button")
+  steps.forEach(button => button.addEventListener("click", () => {
+    const wasOpen = button.getAttribute("aria-expanded") === "true"
+    steps.forEach(other => {
+      const on = !wasOpen && button === other
+      other.setAttribute("aria-expanded", String(on))
+      other.closest(".step").classList.toggle("active", on)
+      document.getElementById(other.getAttribute("aria-controls")).hidden = !on
+    })
+    const i = Number(button.dataset.step)
+    stage.dataset.step = String(i)
+    photo.dataset.gallery = String(i)
+    photo.setAttribute("aria-label", "Ampliar tela de " + shots[i][0].toLowerCase())
+    $("img", photo).src = sources[i]
+    $("img", photo).alt = shots[i][2]
+  }))
+
+  const reportButtons = all("[data-report]")
+  reportButtons.forEach(button => button.addEventListener("click", () => {
+    const i = Number(button.dataset.report)
+    const view = $(".report-view")
+    for (const tab of reportButtons) tab.setAttribute("aria-pressed", String(tab === button))
+    view.dataset.gallery = String(i)
+    view.setAttribute("aria-label", "Ampliar captura de " + shots[i][0].toLowerCase())
+    $("img", view).src = sources[i]
+    $("img", view).alt = shots[i][2]
+    $(".report-footer [data-gallery]").dataset.gallery = String(i)
+  }))
+
+  const gallery = $("#gallery")
+  const zoom = $("#zoom-shot")
+  const allShots = shots.map((_, index) => index)
+  const tour = [0, 2, 5]
+  let sequence = allShots
+  let current = 0
+  function setZoom(active) {
+    gallery.classList.toggle("zoomed", active)
+    zoom.setAttribute("aria-pressed", String(active))
+    zoom.setAttribute("aria-label", active ? "Reduzir captura" : "Ampliar captura")
+    $(".caption-end", gallery).textContent = "Capturas reais do Android com dados de exemplo. Toque na imagem para " + (active ? "reduzir." : "ampliar.")
+    gallery.scrollTop = 0
+  }
+  zoom.addEventListener("click", () => setZoom(!gallery.classList.contains("zoomed")))
+  function showSlide(n) {
+    setZoom(false)
+    current = (n + sequence.length) % sequence.length
+    const i = sequence[current]
+    const [title, copy, alt, feira] = shots[i]
+    $("#full-screen").src = sources[i]
+    $("#full-screen").alt = alt
+    $("#gallery-tag").textContent = sequence === tour ? "Como funciona" : feira ? "PPK 0.19 · Feira" : "PPK · 100% Gratuito"
+    $("#gallery-title").textContent = title
+    $("#caption").textContent = copy
+    $("#counter").textContent = "0" + (current + 1) + " / 0" + sequence.length
+  }
+  all("[data-gallery],[data-tour]").forEach(el => el.addEventListener("click", () => {
+    sequence = el.hasAttribute("data-tour") ? tour : allShots
+    showSlide(Number(el.dataset.gallery || 0))
+    openDialog("#gallery", el)
+  }))
+  $("#forward").addEventListener("click", () => showSlide(current + 1))
+  $("#back").addEventListener("click", () => showSlide(current - 1))
+  gallery.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") showSlide(current - 1)
+    if (e.key === "ArrowRight") showSlide(current + 1)
+  })
+  let gesture
+  gallery.addEventListener("touchstart", e => { gesture = e.touches.length === 1 ? e.touches[0] : null }, { passive: true })
+  gallery.addEventListener("touchend", e => {
+    if (!gesture || gallery.classList.contains("zoomed")) return
+    const dx = e.changedTouches[0].clientX - gesture.clientX
+    const dy = e.changedTouches[0].clientY - gesture.clientY
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) showSlide(current + (dx < 0 ? 1 : -1))
+    gesture = null
+  }, { passive: true })
+})()
