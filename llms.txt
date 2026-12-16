@@ -1,16 +1,17 @@
 # PPK — Preço Por Kilo
 
-> Calculadora de preço por quilo, litro e unidade, comparador de embalagens e promoções e lista de compras com orçamento para Android.
+> Calculadora de preço por quilo, litro e unidade, comparador de embalagens e promoções, lista de compras com orçamento e histórico de preços para Android.
 
 ## Site oficial
 
-- [PPK — Preço Por Kilo](https://precoporkilo.com/): aplicativo gratuito e sem anúncios em teste fechado para Android na Google Play.
+- [PPK — Preço Por Kilo](https://precoporkilo.com/): aplicativo gratuito para baixar e sem anúncios em teste fechado para Android na Google Play (versão 0.20.1).
 - [Como funciona](https://precoporkilo.com/#como-funciona): comparação de embalagens, combos, atacado, leve mais e pague menos, desconto na segunda unidade e volume extra.
-- [Modo supermercado](https://precoporkilo.com/#modo-mercado): lista de compras com orçamento em reais, alertas de limite, importação do WhatsApp ou de assistentes de IA e painel de economia estimada.
+- [Modo supermercado e PPK Pro em teste](https://precoporkilo.com/#modo-mercado): lista de compras com orçamento, alertas aos 80%/90%/100%, gráfico de preços, relatório do mês, orçamento mensal, avaliador de promoção, alerta de reduflação e onde saiu mais barato (recursos do futuro PPK Pro liberados gratuitamente durante o teste, sem cobrança ativa).
 
 ## Ajuda e privacidade
 
-- [Suporte](https://precoporkilo.com/suporte.html): perguntas frequentes sobre comparação, lista, código de barras, backup e contato em contato@precoporkilo.com.
+- [Suporte](https://precoporkilo.com/suporte.html): perguntas frequentes sobre comparação, lista, PPK Pro em teste, código de barras, backup e contato em contato@precoporkilo.com.
+- [O que é o PPK Pro em teste](https://precoporkilo.com/suporte.html#ppk-pro)
 - [Importar lista do WhatsApp ou IA](https://precoporkilo.com/suporte.html#importar-lista)
 - [Usar o modo supermercado com orçamento](https://precoporkilo.com/suporte.html#modo-supermercado)
 - [Fazer backup e trocar de celular](https://precoporkilo.com/suporte.html#backup-troca)

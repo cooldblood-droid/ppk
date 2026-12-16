@@ -132,7 +132,7 @@
     const [title, copy, alt, feira] = shots[i]
     $("#full-screen").src = sources[i]
     $("#full-screen").alt = alt
-    $("#gallery-tag").textContent = sequence === tour ? "Como funciona" : feira ? "PPK 0.19 · Feira" : "PPK · 100% Gratuito"
+    $("#gallery-tag").textContent = sequence === tour ? "Como funciona" : feira ? "PPK · Versão 0.20" : "PPK · Grátis"
     $("#gallery-title").textContent = title
     $("#caption").textContent = copy
     $("#counter").textContent = "0" + (current + 1) + " / 0" + sequence.length

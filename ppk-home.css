@@ -289,7 +289,7 @@ td:first-child,th:first-child{text-align:left}
 .extras{display:grid;gap:11px}
 .extras li{display:flex;align-items:flex-start;gap:10px;letter-spacing:-.015em;font-size:clamp(15px,1.1vw,18px)}
 .extras svg{color:var(--lime);stroke-width:2.4;margin-top:2px}
-.plans{display:flex;gap:0;align-items:center;border-top:1px solid #ffffff36;margin-top:27px;padding-top:23px;letter-spacing:-.025em}
+.plans{display:flex;flex-wrap:wrap;gap:12px 0;align-items:center;border-top:1px solid #ffffff36;margin-top:27px;padding-top:23px;letter-spacing:-.025em}
 .plans p{display:flex;gap:8px;align-items:baseline;white-space:nowrap;line-height:1.15}
 .plans p+p{border-left:1px solid #ffffff40;padding-left:clamp(22px,2vw,34px);margin-left:clamp(22px,2vw,34px)}
 .plans strong{font-size:clamp(25px,2.2vw,35px);letter-spacing:-.046em;font-weight:800;color:var(--lime)}
