@@ -45,29 +45,31 @@
 
   const status = $("#copy-status")
   const copyButton = $("[data-copy]")
-  all("[data-test]").forEach(el => el.addEventListener("click", () => {
-    status.textContent = "Você pode revisar a mensagem antes de enviar."
-    $("span", copyButton).textContent = "Copiar"
-    openDialog("#access", el)
-  }))
-  copyButton.addEventListener("click", async () => {
-    const email = $("#email")
-    let copied = false
-    try {
-      await navigator.clipboard.writeText(email.textContent)
-      copied = true
-    } catch {
-      const range = document.createRange()
-      range.selectNodeContents(email)
-      const sel = window.getSelection()
-      sel.removeAllRanges()
-      sel.addRange(range)
-      try { copied = document.execCommand("copy") } catch {}
-      if (copied) sel.removeAllRanges()
-    }
-    $("span", copyButton).textContent = copied ? "Copiado" : "Copiar"
-    status.textContent = copied ? "Endereço copiado. Cole no seu app de e-mail." : "O endereço está selecionado. Use a opção Copiar no seu dispositivo."
-  })
+  if (copyButton && status) {
+    all("[data-test]").forEach(el => el.addEventListener("click", () => {
+      status.textContent = "Você pode revisar a mensagem antes de enviar."
+      $("span", copyButton).textContent = "Copiar"
+      openDialog("#access", el)
+    }))
+    copyButton.addEventListener("click", async () => {
+      const email = $("#email")
+      let copied = false
+      try {
+        await navigator.clipboard.writeText(email.textContent)
+        copied = true
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(email)
+        const sel = window.getSelection()
+        sel.removeAllRanges()
+        sel.addRange(range)
+        try { copied = document.execCommand("copy") } catch {}
+        if (copied) sel.removeAllRanges()
+      }
+      $("span", copyButton).textContent = copied ? "Copiado" : "Copiar"
+      status.textContent = copied ? "Endereço copiado. Cole no seu app de e-mail." : "O endereço está selecionado. Use a opção Copiar no seu dispositivo."
+    })
+  }
 
   // As seções interativas e a galeria usam as mesmas 7 capturas reais da versão 0.19.0.
   const shots = [
