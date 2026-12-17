@@ -116,7 +116,7 @@
   const gallery = $("#gallery")
   const zoom = $("#zoom-shot")
   const allShots = shots.map((_, index) => index)
-  const tour = [0, 2, 5]
+  const tour = [6, 3, 4, 0, 1, 2, 5]
   let sequence = allShots
   let current = 0
   function setZoom(active) {
@@ -137,7 +137,7 @@
     $("#gallery-tag").textContent = sequence === tour ? "Como funciona" : feira ? "PPK · Versão 0.20" : "PPK · Grátis"
     $("#gallery-title").textContent = title
     $("#caption").textContent = copy
-    $("#counter").textContent = "0" + (current + 1) + " / 0" + sequence.length
+    $("#counter").textContent = [current + 1, sequence.length].map(n => String(n).padStart(2, "0")).join(" / ")
   }
   all("[data-gallery],[data-tour]").forEach(el => el.addEventListener("click", () => {
     sequence = el.hasAttribute("data-tour") ? tour : allShots
