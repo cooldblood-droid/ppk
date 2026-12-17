@@ -31,6 +31,8 @@
   <link rel="apple-touch-icon" href="assets/icone.png">
   <link rel="stylesheet" href="ppk-home.css?v=feira1">
   <link rel="stylesheet" href="paginas.css?v=feira1">
+  <link rel="stylesheet" href="calculadora.css">
+  <script defer src="calculadora.js"></script>
   <script defer src="interacoes.js?v=feira1"></script>
   <script defer src="paginas.js?v=feira1"></script>
   <script type="application/ld+json">
@@ -175,9 +177,9 @@
         <div class="hero-text">
           <p class="kicker"><span class="slashes"></span> Preço Por Kilo · Versão 0.20</p>
           <h1 id="hero-heading"><span>Qual embalagem</span> <span>realmente</span> <em>compensa?</em></h1>
-          <p class="intro">Na prateleira, o pacote maior nem sempre é o mais barato. O PPK compara <strong>quilo, litro, combos e atacado</strong> na hora, controla seu orçamento no mercado e guarda os preços só no seu celular.</p>
+          <p class="intro">Compare preços por <strong>quilo, litro ou unidade</strong> aqui mesmo. No app, monte a lista de compras, controle o orçamento e acompanhe os preços.</p>
           <div class="actions">
-            <a class="button primary" href="https://play.google.com/store/apps/details?id=br.com.ppk.app" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#android"/></svg> Baixar na Google Play</a>
+            <a class="button primary" href="#calculadora">Calcular agora</a>
             <button type="button" class="play" data-tour aria-label="Ver telas reais do Android em três etapas"><svg class="i"><use href="#play"/></svg> <span>Ver telas<span class="long"> reais</span></span></button>
           </div>
           <p class="availability"><span></span> Disponível na Google Play <i></i> Gratuito e sem anúncios</p>
@@ -239,6 +241,30 @@
       <li><svg class="i"><use href="#nosignal"/></svg>Funciona offline</li>
       <li><svg class="i"><use href="#shield"/></svg>Dados no seu celular</li>
     </ul>
+
+    <section class="wrap" id="calculadora" aria-labelledby="calc-title">
+      <p class="kicker"><span class="slashes"></span> Calculadora gratuita</p>
+      <h2 id="calc-title">Preço por quilo, litro ou unidade</h2>
+      <p>Informe o preço total e a quantidade de uma embalagem. Preencha a segunda para comparar.</p>
+      <div class="calc-grid">
+          <fieldset>
+            <legend>Embalagem A</legend>
+            <label>Preço (R$)<input inputmode="decimal" placeholder="9,50" maxlength="14"></label>
+            <label>Quantidade<input inputmode="decimal" placeholder="250" maxlength="14"></label>
+            <label>Medida<select><option>g</option><option>kg</option><option>ml</option><option>L</option><option>un</option></select></label>
+            <output></output>
+          </fieldset>
+          <fieldset>
+            <legend>Embalagem B · opcional</legend>
+            <label>Preço (R$)<input inputmode="decimal" placeholder="18,00" maxlength="14"></label>
+            <label>Quantidade<input inputmode="decimal" placeholder="500" maxlength="14"></label>
+            <label>Medida<select><option>g</option><option>kg</option><option>ml</option><option>L</option><option>un</option></select></label>
+            <output></output>
+          </fieldset>
+      </div>
+      <div class="calc-bar"><p role="status">O resultado aparece enquanto você digita.</p><button type="button">Limpar</button></div>
+      <noscript>Ative o JavaScript para calcular ou consulte os exemplos nas perguntas frequentes.</noscript>
+    </section>
 
     <section class="walk wrap" id="como-funciona" aria-labelledby="how-title">
       <div class="walk-head">
