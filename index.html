@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="paginas.css?v=feira1">
   <link rel="stylesheet" href="calculadora.css">
   <script defer src="calculadora.js"></script>
-  <script defer src="interacoes.js?v=galeria7"></script>
+  <script defer src="interacoes.js?v=galeria24"></script>
   <script defer src="paginas.js?v=feira1"></script>
   <script type="application/ld+json">
   {
@@ -96,6 +96,7 @@
         "name": "PPK — Preço Por Kilo",
         "alternateName": "PPK",
         "operatingSystem": "Android",
+        "softwareVersion": "0.24.0",
         "applicationCategory": "ShoppingApplication",
         "inLanguage": "pt-BR",
         "url": "https://precoporkilo.com/",
@@ -109,7 +110,12 @@
         "image": [
           "https://precoporkilo.com/assets/icone.png",
           "https://precoporkilo.com/assets/comparar.png",
-          "https://precoporkilo.com/assets/mercado.png"
+          "https://precoporkilo.com/assets/promocoes.png",
+          "https://precoporkilo.com/assets/calculadora.png",
+          "https://precoporkilo.com/assets/importar.png",
+          "https://precoporkilo.com/assets/mercado.png",
+          "https://precoporkilo.com/assets/historico.png",
+          "https://precoporkilo.com/assets/metas.png"
         ],
         "offers": {
           "@type": "Offer",
@@ -122,7 +128,7 @@
     ]
   }
   </script>
-</head>
+<link rel="stylesheet" href="guias.css"></head>
 <body id="inicio">
   <a class="skip" href="#principal">Ir para o conteúdo</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -175,12 +181,12 @@
       <div class="hero-grid"></div>
       <div class="wrap hero-inner">
         <div class="hero-text">
-          <p class="kicker"><span class="slashes"></span> Preço Por Kilo · Versão 0.20</p>
+          <p class="kicker"><span class="slashes"></span> Preço Por Kilo · Versão 0.24.0</p>
           <h1 id="hero-heading"><span>Qual embalagem</span> <span>realmente</span> <em>compensa?</em></h1>
           <p class="intro">Compare preços por <strong>quilo, litro ou unidade</strong> aqui mesmo. No app, monte a lista de compras, controle o orçamento e acompanhe os preços.</p>
           <div class="actions">
             <a class="button primary" href="#calculadora">Calcular agora</a>
-            <button type="button" class="play" data-tour aria-label="Ver 7 telas reais do PPK no Android"><svg class="i"><use href="#play"/></svg> <span>Ver 7 telas</span></button>
+            <button type="button" class="play" data-tour aria-label="Ver 8 telas reais do PPK no Android"><svg class="i"><use href="#play"/></svg> <span>Ver 8 telas</span></button>
           </div>
           <p class="availability"><span></span> Disponível na Google Play <i></i> Gratuito e sem anúncios</p>
         </div>
@@ -225,7 +231,7 @@
             <path d="M55 78C31 76 9 74 5 73c-6-1-5-11 2-10l49 10c4 1 3 5-1 5Z"/>
           </svg>
           <button type="button" class="phone-launch" data-gallery="0" aria-label="Ampliar captura do comparador de embalagens no Android">
-            <img src="assets/comparar.png" width="1080" height="2400" alt="Comparação entre pacotes de café de 250 g por R$ 16,90 e 500 g por R$ 29,90 no PPK, destacando economia de R$ 3,90 na Opção B" fetchpriority="high">
+            <img src="assets/comparar.png" width="1080" height="1920" alt="Comparação entre pacotes de café de 250 g por R$ 16,90 e 500 g por R$ 29,90 no PPK, destacando economia de R$ 3,90 na Opção B" fetchpriority="high">
           </button>
           <svg aria-hidden="true" class="swash" viewBox="0 0 148 96" fill="currentColor">
             <path d="M3 82c29 5 54-9 67-27 16-23 0-42-12-27-15 20 19 31 38 27 19-4 34-15 44-37 1-4 6-3 5 1-9 27-29 39-49 42-22 4-57-12-44-35 15-24 44-2 23 32C60 82 25 91 3 85c-3-1-3-4 0-3Z"/>
@@ -295,7 +301,7 @@
           <svg class="i"><use href="#trend"/></svg>
         </div>
         <button type="button" id="step-photo" data-gallery="0" aria-label="Ampliar tela de comparar embalagens">
-          <img src="assets/comparar.png" alt="Comparação entre pacotes de café de 250 g e 500 g no PPK mostrando economia na Opção B" loading="lazy" width="1080" height="2400">
+          <img src="assets/comparar.png" alt="Comparação entre pacotes de café de 250 g e 500 g no PPK mostrando economia na Opção B" loading="lazy" width="1080" height="1920">
           <span class="lens">
             <svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16.5 16.5 5 5M10.5 7.5v6m-3-3h6"/></svg>
           </span>
@@ -304,7 +310,7 @@
       <div class="walk-body">
         <div class="step active">
           <h3><button type="button" aria-expanded="true" aria-controls="passo-1" data-step="0"><span>01</span> Compare embalagens e promoções <svg class="i"><use href="#add"/></svg></button></h3>
-          <p id="passo-1">Digite o preço e o tamanho das duas opções em quilos, gramas, litros, ml ou unidades. Tem promoção? Simule <strong>Leve X pague Y</strong>, <strong>2ª unidade com desconto</strong>, <strong>atacado</strong>, combos ou volume extra sem fazer conta de cabeça.</p>
+          <p id="passo-1">No app, toque em <strong>Tem oferta</strong> e copie os números da etiqueta em <strong>Levando</strong> e <strong>Pago</strong>. Confira se o preço é de cada item ou do conjunto. No exemplo, levar três pacotes de 250 g e pagar dois sai por R$ 45,07/kg.</p>
         </div>
         <div class="step">
           <h3><button type="button" aria-expanded="false" aria-controls="passo-2" data-step="2"><span>02</span> Monte a lista com orçamento <svg class="i"><use href="#add"/></svg></button></h3>
@@ -314,16 +320,16 @@
           <h3><button type="button" aria-expanded="false" aria-controls="passo-3" data-step="5"><span>03</span> Veja se o preço subiu ou caiu <svg class="i"><use href="#add"/></svg></button></h3>
           <p id="passo-3">Guarde quanto pagou e em qual mercado. Na próxima compra, o PPK avisa se o quilo ou o litro ficou mais caro — mesmo em embalagem de outro tamanho — e soma sua economia confirmada do mês e do ano.</p>
         </div>
-        <button type="button" class="inline" data-gallery="0">Ver as 7 telas do app <svg class="i"><use href="#ne"/></svg></button>
+        <button type="button" class="inline" data-gallery="0">Ver as 8 telas do app <svg class="i"><use href="#ne"/></svg></button>
       </div>
     </section>
 
     <section class="plus-band" id="modo-mercado" aria-labelledby="plus-title">
       <div class="wrap plus-grid">
         <div class="plus-text">
-          <p class="kicker"><span class="slashes"></span> PPK 0.20 · PPK Pro em teste</p>
+          <p class="kicker"><span class="slashes"></span> PPK 0.24.0 · PPK Pro em teste</p>
           <h2 id="plus-title">Seu carrinho sob <br><em>controle.</em></h2>
-          <p class="plus-lead">Além da calculadora, do comparador e da lista, o PPK traz ferramentas para acompanhar gastos no mês e descobrir se uma promoção vale mesmo a pena.</p>
+          <p class="plus-lead">Defina sua meta mensal e acompanhe a economia estimada nas compras confirmadas. Compartilhe o cartão do mês sem mostrar os produtos ou mercados.</p>
           <ul class="extras">
             <li><svg class="i"><use href="#check"/></svg>Modo supermercado e orçamento mensal com alertas aos 80%, 90% e 100%</li>
             <li><svg class="i"><use href="#check"/></svg>Gráfico de preços por produto, relatório do mês e onde saiu mais barato</li>
@@ -337,12 +343,12 @@
           <p class="saving">Calculadora, comparação, lista, leitor, voz, histórico e backup são gratuitos e sem anúncios. Os recursos do futuro <strong>PPK Pro</strong> estão liberados sem cobrança durante o teste.</p>
         </div>
         <div class="report">
-          <div class="report-tabs" aria-label="Destaques da versão 0.20" role="group">
+          <div class="report-tabs" aria-label="Destaques da versão 0.24.0" role="group">
             <button type="button" data-report="2" aria-pressed="true">Modo supermercado</button>
-            <button type="button" data-report="5" aria-pressed="false">Economia acumulada</button>
+            <button type="button" data-report="7" aria-pressed="false">Cartão mensal</button>
           </div>
           <button type="button" class="report-view" data-gallery="2" aria-label="Ampliar captura do modo supermercado">
-            <img src="assets/mercado.png" width="1080" height="2400" alt="Lista de compras no Modo supermercado com orçamento de R$ 180,00 e barra de progresso" loading="lazy">
+            <img src="assets/mercado.png" width="1080" height="1920" alt="Lista de compras no Modo supermercado com orçamento de R$ 80,00 e barra de progresso" loading="lazy">
           </button>
           <div class="report-footer">
             <span>Android · Dados de exemplo</span>
@@ -407,7 +413,12 @@
         <a class="button navy" href="https://play.google.com/store/apps/details?id=br.com.ppk.app" target="_blank" rel="noopener noreferrer">Baixar na Google Play <svg class="i"><use href="#ne"/></svg></a>
       </div>
     </section>
-  </main>
+  <section class="wrap"><h2>Calculadoras para o mercado</h2><nav class="ppk-links" aria-label="Calculadoras de supermercado"><a href="preco-por-quilo.html">Preço por quilo →</a>
+<a href="preco-por-litro.html">Preço por litro →</a>
+<a href="papel-higienico.html">Preço por metro de papel higiênico →</a>
+<a href="preco-por-lavagem.html">Preço por lavagem →</a>
+<a href="comparar-embalagens.html">Comparar embalagens →</a>
+<a href="reducao-de-embalagem.html">Redução de embalagem →</a></nav></section></main>
 
   <footer class="footer wrap">
     <div>
@@ -429,7 +440,7 @@
     <div data-nosnippet class="gallery-inner">
       <button type="button" class="round close" data-close aria-label="Fechar galeria"><svg class="i"><use href="#close"/></svg></button>
       <div class="gallery-frame">
-        <button id="zoom-shot" type="button" aria-label="Ampliar captura" aria-pressed="false"><img id="full-screen" alt="" width="1080" height="2400"></button>
+        <button id="zoom-shot" type="button" aria-label="Ampliar captura" aria-pressed="false"><img id="full-screen" alt="" width="1080" height="1920"></button>
       </div>
       <div class="gallery-control">
         <div aria-live="polite" aria-atomic="true">
@@ -442,7 +453,7 @@
           <span id="counter"></span>
           <button type="button" class="round" id="forward" aria-label="Próxima tela"><svg class="i"><use href="#right"/></svg></button>
         </div>
-        <p class="caption-end">Capturas reais do Android com dados de exemplo. Toque na imagem para ampliar.</p>
+        <p class="caption-end">Telas do PPK com dados de exemplo. Toque na imagem para ampliar.</p>
       </div>
     </div>
   </dialog>
@@ -455,6 +466,7 @@
     <img data-src="assets/calculadora.png" alt="">
     <img data-src="assets/historico.png" alt="">
     <img data-src="assets/inicio.png" alt="">
+    <img data-src="assets/metas.png" alt="">
   </div>
 </body>
 </html>

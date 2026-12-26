@@ -1,0 +1,21 @@
+@font-face{font-family:Guia;src:url(assets/jakarta.woff2);font-display:swap;font-weight:200 800}
+.ppk-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;padding:18px 0 36px}
+.ppk-links a,.tool aside a{font:700 16px/1.5 Guia,sans-serif;color:#00563f;background:#e3f4e9;border-radius:16px;padding:16px;text-decoration:none;display:block}
+.ppk-links a:hover,.tool aside a:hover{background:#ddfa81}
+.tool{margin:0;background:#fafaf5;color:#092f26;font:500 17px/1.55 Guia,sans-serif}
+.tool *{box-sizing:border-box}
+.tool main{max-width:810px;margin:auto;padding:24px clamp(14px,4vw,38px) 50px}
+.tool a{color:#00563f}
+.tool .logo{font-size:36px;font-weight:800;text-decoration:none;letter-spacing:-2px}
+.tool small{font-size:15px;letter-spacing:0}
+.tool h1{font-size:clamp(32px,6vw,56px);line-height:1.1;letter-spacing:-.04em;margin-bottom:12px}
+.tool section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tool fieldset{margin:0;min-width:0;border:1px solid #c9dccf;border-radius:20px;background:white;padding:16px}
+.tool legend{font-weight:800;color:#00563f}
+.tool label{display:block;font-size:14px}
+.tool input{font:700 19px Guia,sans-serif;width:100%;margin:6px 0 12px;padding:11px;border:1px solid #adc6ba;border-radius:12px}
+.tool output,.tool aside{border-radius:20px;padding:20px;background:#00563f;color:white}
+.tool output{grid-column:1/-1;white-space:pre-line;overflow-wrap:anywhere;line-height:1.8;font-weight:700}
+.tool aside h2{margin:0}
+.tool aside a{background:#ddfa81;width:fit-content}
+@media(max-width:520px){.tool section{grid-template-columns:1fr}.tool fieldset{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.tool label{min-width:0}.tool label:nth-child(4){grid-column:1/-1}}

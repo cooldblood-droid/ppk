@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://precoporkilo.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://precoporkilo.com/suporte.html</loc>
@@ -10,6 +10,12 @@
   </url>
   <url>
     <loc>https://precoporkilo.com/privacidade.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
+  <url><loc>https://precoporkilo.com/preco-por-quilo.html</loc></url>
+  <url><loc>https://precoporkilo.com/preco-por-litro.html</loc></url>
+  <url><loc>https://precoporkilo.com/papel-higienico.html</loc></url>
+  <url><loc>https://precoporkilo.com/preco-por-lavagem.html</loc></url>
+  <url><loc>https://precoporkilo.com/comparar-embalagens.html</loc></url>
+  <url><loc>https://precoporkilo.com/reducao-de-embalagem.html</loc></url>
 </urlset>

@@ -71,15 +71,16 @@
     })
   }
 
-  // As seções interativas e a galeria usam as mesmas 7 capturas reais da versão 0.19.0.
+  // As seções interativas e a galeria usam as mesmas 8 capturas da versão 0.24.0.
   const shots = [
     ["Comparar embalagens", "Compare duas embalagens de pesos, volumes ou quantidades diferentes e veja na hora qual compensa e quanto você economiza.", "Comparação entre pacotes de café de 250 g e 500 g no PPK mostrando economia na Opção B"],
-    ["Promoções e atacado", "Simule Leve X pague Y, 2ª unidade com desconto, combos X por R$, preço de atacado e embalagem com volume extra.", "Comparador do PPK com promoção Leve 3, pague 2 ativada na Opção A"],
-    ["Modo supermercado", "Defina um orçamento em reais antes de começar. O PPK soma só o que entra no carrinho e avisa aos 80%, 90% e 100% do limite.", "Lista de compras no Modo supermercado com orçamento de R$ 180,00 e barra de progresso", true],
-    ["Importar do WhatsApp ou IA", "Compartilhe a lista recebida no WhatsApp, no bloco de notas ou gerada por uma IA. O PPK separa os itens para você conferir.", "Tela de importação de lista com itens separados para revisão antes de adicionar"],
-    ["Calculadora e tendência", "Descubra quanto sai 1 kg, 500 g, 1 litro ou a unidade e veja se o preço subiu ou caiu em relação à última compra.", "Calculadora de preço por quilo mostrando Arroz Tipo 1 a R$ 5,58/kg e queda de preço"],
+    ["Promoções e atacado", "Digite 3 em Levando e 2 em Pago. Confira a opção unid. para comparar o leve 3, pague 2 com o pacote maior.", "Comparador do PPK com promoção Leve 3, pague 2 ativada na Opção A"],
+    ["Modo supermercado", "Defina um orçamento em reais antes de começar. O PPK soma só o que entra no carrinho e avisa aos 80%, 90% e 100% do limite.", "Lista de compras no Modo supermercado com orçamento de R$ 80,00 e barra de progresso", true],
+    ["Importar do WhatsApp ou IA", "Compartilhe a lista recebida no WhatsApp, no bloco de notas ou gerada por uma IA. O PPK separa os itens para você conferir.", "Lista de compras colada no PPK antes da leitura"],
+    ["Calculadora e tendência", "Descubra quanto sai 1 kg, 500 g, 1 litro ou a unidade e veja se o preço subiu ou caiu em relação à última compra.", "Calculadora com café de R$ 29,90"],
     ["Histórico e economia", "Acompanhe os preços pagos em cada mercado e veja a economia estimada nas compras confirmadas do mês, do ano e desde o início.", "Painel de economia estimada e histórico de compras salvas no PPK", true],
-    ["Tela inicial Feira", "Acesso rápido à comparação, ao leitor de código de barras, ao resumo da sua lista e aos últimos preços registrados.", "Nova tela inicial do PPK 0.19 Feira com resumo da lista e últimos preços"]
+    ["Tela inicial Feira", "Acesso rápido à comparação, ao leitor de código de barras, ao resumo da sua lista e aos últimos preços registrados.", "Nova tela inicial do PPK 0.24.0 com resumo da lista e últimos preços"],
+    ["Cartão mensal", "Acompanhe sua meta na tela inicial. Toque em Compartilhar para enviar a economia estimada do mês sem revelar produtos ou mercados.", "Cartão mensal do PPK com R$ 8,60 de economia estimada", true]
   ]
   const sources = all("#captures img").map(img => img.dataset.src)
   const photo = $("#step-photo")
@@ -116,14 +117,14 @@
   const gallery = $("#gallery")
   const zoom = $("#zoom-shot")
   const allShots = shots.map((_, index) => index)
-  const tour = [6, 3, 4, 0, 1, 2, 5]
+  const tour = [6, 0, 1, 4, 3, 2, 5, 7]
   let sequence = allShots
   let current = 0
   function setZoom(active) {
     gallery.classList.toggle("zoomed", active)
     zoom.setAttribute("aria-pressed", String(active))
     zoom.setAttribute("aria-label", active ? "Reduzir captura" : "Ampliar captura")
-    $(".caption-end", gallery).textContent = "Capturas reais do Android com dados de exemplo. Toque na imagem para " + (active ? "reduzir." : "ampliar.")
+    $(".caption-end", gallery).textContent = "Telas do PPK com dados de exemplo. Toque na imagem para " + (active ? "reduzir." : "ampliar.")
     gallery.scrollTop = 0
   }
   zoom.addEventListener("click", () => setZoom(!gallery.classList.contains("zoomed")))
@@ -134,7 +135,7 @@
     const [title, copy, alt, feira] = shots[i]
     $("#full-screen").src = sources[i]
     $("#full-screen").alt = alt
-    $("#gallery-tag").textContent = sequence === tour ? "Como funciona" : feira ? "PPK · Versão 0.20" : "PPK · Grátis"
+    $("#gallery-tag").textContent = sequence === tour ? "Como funciona" : feira ? "PPK · Versão 0.24.0" : "PPK · Grátis"
     $("#gallery-title").textContent = title
     $("#caption").textContent = copy
     $("#counter").textContent = [current + 1, sequence.length].map(n => String(n).padStart(2, "0")).join(" / ")
