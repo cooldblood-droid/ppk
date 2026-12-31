@@ -79,7 +79,7 @@ svg{display:block;flex-shrink:0;pointer-events:none}
 .kicker{font-size:clamp(12px,.92vw,14px);gap:12px;text-transform:uppercase;letter-spacing:.115em;font-weight:800;line-height:1.25}
 .slashes{display:block;background:repeating-linear-gradient(to right,var(--green) 0 5px,transparent 5px 8px);height:1.17em;width:21px;transform:skewX(-21deg);margin-left:3px}
 h1,h2{font-family:var(--display);text-transform:uppercase;font-weight:400;line-height:1.04;letter-spacing:-.015em}
-h1{margin:clamp(18px,1.5vw,26px) 0 clamp(19px,1.75vw,30px) -.014em;font-size:clamp(74px,7.2vw,112px);line-height:1.01}
+h1{margin:clamp(18px,1.5vw,26px) 0 clamp(19px,1.75vw,30px) -.014em;font-size:clamp(56px,5.35vw,86px);line-height:1.03}
 h1>span,h1>em{display:block;width:fit-content;white-space:nowrap}
 h1>em{color:var(--green);font-style:normal;transform:skewX(-8deg);transform-origin:bottom left}
 .intro{font-size:clamp(17px,1.3vw,20px);letter-spacing:-.017em;line-height:1.5;color:var(--soft);width:min(100%,26.5em);font-weight:500;text-wrap:pretty}
@@ -121,7 +121,7 @@ h1>em{color:var(--green);font-style:normal;transform:skewX(-8deg);transform-orig
   .cover{width:55.5vw}
   .hero-text{width:48%}
   .hero-inner{padding-block:40px 46px}
-  h1{font-size:7.6vw}
+  h1{font-size:5.2vw}
   .actions{gap:16px}
   .actions .button{font-size:14px;padding:15px 18px;gap:8px}
   .play{font-size:14px;gap:7px}
@@ -163,7 +163,7 @@ h1>em{color:var(--green);font-style:normal;transform:skewX(-8deg);transform-orig
   .hero-inner{padding:38px 0 43px}
   .hero-text{width:48%}
   .kicker{font-size:11px}
-  h1{font-size:7.9vw}
+  h1{font-size:5.3vw}
   .intro{font-size:16px}
   .actions{gap:14px;margin-top:22px;flex-wrap:wrap}
   .actions .button,.actions .play{font-size:15px;gap:8px}
