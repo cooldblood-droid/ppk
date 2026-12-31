@@ -76,7 +76,7 @@
     ["Comparar embalagens", "Compare duas embalagens de pesos, volumes ou quantidades diferentes e veja na hora qual compensa e quanto você economiza.", "Comparação entre pacotes de café de 250 g e 500 g no PPK mostrando economia na Opção B"],
     ["Promoções e atacado", "Digite 3 em Levando e 2 em Pago. Confira a opção unid. para comparar o leve 3, pague 2 com o pacote maior.", "Comparador do PPK com promoção Leve 3, pague 2 ativada na Opção A"],
     ["Modo supermercado", "Defina um orçamento em reais antes de começar. O PPK soma só o que entra no carrinho e avisa aos 80%, 90% e 100% do limite.", "Lista de compras no Modo supermercado com orçamento de R$ 80,00 e barra de progresso", true],
-    ["Importar do WhatsApp ou IA", "Compartilhe a lista recebida no WhatsApp, no bloco de notas ou gerada por uma IA. O PPK separa os itens para você conferir.", "Lista de compras colada no PPK antes da leitura"],
+    ["Importar do WhatsApp ou IA", "Copie a lista no WhatsApp, numa nota ou na resposta da IA e volte para o PPK. Ele separa os itens para você conferir.", "Lista de compras colada no PPK antes da leitura"],
     ["Calculadora e tendência", "Descubra quanto sai 1 kg, 500 g, 1 litro ou a unidade e veja se o preço subiu ou caiu em relação à última compra.", "Calculadora com café de R$ 29,90"],
     ["Histórico e economia", "Acompanhe os preços pagos em cada mercado e veja a economia estimada nas compras confirmadas do mês, do ano e desde o início.", "Painel de economia estimada e histórico de compras salvas no PPK", true],
     ["Tela inicial Feira", "Acesso rápido à comparação, ao leitor de código de barras, ao resumo da sua lista e aos últimos preços registrados.", "Nova tela inicial do PPK 0.24.0 com resumo da lista e últimos preços"],

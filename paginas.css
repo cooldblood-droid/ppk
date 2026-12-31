@@ -66,6 +66,7 @@
 .policy-section:last-child{padding-bottom:0}
 .policy-section h2{font:800 clamp(23px,1.92vw,30px)/1.23 var(--sans);text-transform:none;letter-spacing:-.04em;display:flex;align-items:baseline;gap:14px;text-wrap:pretty}
 .policy-section h2 span{font:400 .95em/1 var(--display);letter-spacing:-.01em;color:var(--green)}
+.policy-section h3{margin-top:28px}
 .policy-section p,.policy-section ul{color:#29463c;font-size:clamp(16px,1.2vw,18px);font-weight:480;line-height:1.68;letter-spacing:-.007em;margin-block:14px 0;text-wrap:pretty}
 .policy-section strong{color:var(--ink)}
 .policy-section ul{padding-left:1.38em;list-style:disc}

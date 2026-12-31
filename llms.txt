@@ -24,7 +24,7 @@ No app 0.24.0, Levando e Pago permitem copiar a oferta da etiqueta. O usuário c
 - [Importar lista do WhatsApp ou IA](https://precoporkilo.com/suporte.html#importar-lista)
 - [Usar o modo supermercado com orçamento](https://precoporkilo.com/suporte.html#modo-supermercado)
 - [Fazer backup e trocar de celular](https://precoporkilo.com/suporte.html#backup-troca)
-- [Política de privacidade](https://precoporkilo.com/privacidade.html): armazenamento local no aparelho, Auto Backup do Android, leitor Google Code Scanner (ML Kit), consulta às bases abertas Open Facts, entrada por voz opcional e exclusão de dados.
+- [Política de privacidade](https://precoporkilo.com/privacidade.html): armazenamento local no aparelho, Auto Backup do Android, leitor Google Code Scanner e leitura da etiqueta de preço por foto no aparelho (ML Kit), consulta às bases abertas Open Facts, entrada por voz opcional e exclusão de dados.
 
 ## Calculadoras
 - [Preço por quilo](https://precoporkilo.com/preco-por-quilo.html)
