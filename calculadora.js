@@ -42,7 +42,7 @@
   }
   root.addEventListener('input', update)
   root.addEventListener('change', update)
-  root.querySelector('button').onclick = () => {
+  root.querySelector('.clear').onclick = () => {
     root.querySelectorAll('input').forEach(input => input.value = '')
     root.querySelectorAll('select').forEach(select => select.selectedIndex = 0)
     update()

@@ -85,37 +85,20 @@
     ["Quantidade na lista", "Vai levar mais de um? Toque no + ao lado do item. O total da lista acompanha.", "Lista do PPK com 2 pacotes de arroz por R$ 13,80 e 3 de feijão por R$ 25,47", true]
   ]
   const sources = all("#captures img").map(img => img.dataset.src)
-  const photo = $("#step-photo")
-  const stage = $(".walk-stage")
-  const steps = all(".step button")
-  steps.forEach(button => button.addEventListener("click", () => {
-    const wasOpen = button.getAttribute("aria-expanded") === "true"
-    steps.forEach(other => {
-      const on = !wasOpen && button === other
-      other.setAttribute("aria-expanded", String(on))
-      other.closest(".step").classList.toggle("active", on)
-      document.getElementById(other.getAttribute("aria-controls")).hidden = !on
+  const features = all(".switch button")
+  function choose(i) {
+    features.forEach((b,n) => {
+      b.setAttribute("aria-pressed",String(i===n))
+      document.getElementById(b.getAttribute("aria-controls")).hidden = n!==i
     })
-    const i = Number(button.dataset.step)
-    stage.dataset.step = String(i)
-    photo.dataset.gallery = String(i)
-    photo.setAttribute("aria-label", "Ampliar tela de " + shots[i][0].toLowerCase())
-    $("img", photo).src = sources[i]
-    $("img", photo).alt = shots[i][2]
-  }))
-
-  const reportButtons = all("[data-report]")
-  reportButtons.forEach(button => button.addEventListener("click", () => {
-    const i = Number(button.dataset.report)
-    const view = $(".report-view")
-    for (const tab of reportButtons) tab.setAttribute("aria-pressed", String(tab === button))
-    view.dataset.gallery = String(i)
-    view.setAttribute("aria-label", "Ampliar captura de " + shots[i][0].toLowerCase())
-    $("img", view).src = sources[i]
-    $("img", view).alt = shots[i][2]
-    $(".report-footer [data-gallery]").dataset.gallery = String(i)
-  }))
-
+  }
+  features.forEach((b,i) => b.addEventListener("click",()=>choose(i)))
+  function useHash(){
+    if(location.hash==="#modo-mercado") choose(1)
+    else if(location.hash==="#como-funciona") choose(0)
+  }
+  window.addEventListener("hashchange",useHash)
+  useHash()
   const gallery = $("#gallery")
   const zoom = $("#zoom-shot")
   const allShots = shots.map((_, index) => index)
@@ -137,7 +120,7 @@
     const [title, copy, alt, nova] = shots[i]
     $("#full-screen").src = sources[i]
     $("#full-screen").alt = alt
-    $("#gallery-tag").textContent = sequence === tour ? "Como funciona" : nova ? "PPK · Novo na 0.26.0" : "PPK · Grátis"
+    $("#gallery-tag").textContent = sequence === tour ? "Como funciona" : "PPK para Android"
     $("#gallery-title").textContent = title
     $("#caption").textContent = copy
     $("#counter").textContent = [current + 1, sequence.length].map(n => String(n).padStart(2, "0")).join(" / ")

@@ -486,3 +486,6 @@ dialog[open]{animation:pop .2s ease-out}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+.footer nav{flex-wrap:wrap;gap:18px}.footer>div{flex-wrap:wrap}
+@media(max-width:680px){.footer nav a:first-child{width:auto}.footer nav a[href^="mailto"]{width:100%;order:-1}}
