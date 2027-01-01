@@ -27,6 +27,7 @@ No app 0.26.0, uma foto da etiqueta de preço mostra o produto, o preço e quant
 - [Usar o modo supermercado com orçamento](https://precoporkilo.com/suporte.html#modo-supermercado)
 - [Fazer backup e trocar de celular](https://precoporkilo.com/suporte.html#backup-troca)
 - [Política de privacidade](https://precoporkilo.com/privacidade.html): armazenamento local no aparelho, Auto Backup do Android, leitor Google Code Scanner e leitura da etiqueta de preço por foto no aparelho (ML Kit), consulta às bases abertas Open Facts, entrada por voz opcional e exclusão de dados.
+- [Termos de uso](https://precoporkilo.com/termos.html): o que é grátis, prévia gratuita do PPK Pro, regras para quando ele for pago e conferência dos preços.
 
 ## Calculadoras
 - [Preço por quilo](https://precoporkilo.com/preco-por-quilo.html)
